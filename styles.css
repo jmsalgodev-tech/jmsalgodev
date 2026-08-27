@@ -1120,36 +1120,97 @@ h1, h2, h3, h4, h5, h6 {
 .contact-info {
     display: flex;
     flex-direction: column;
-    gap: 2rem;
+    align-items: center;
+    text-align: center;
+    gap: 1.5rem;
+    background: var(--tertiary-bg);
+    padding: 2.5rem 2rem;
+    border-radius: 15px;
+    border: 1px solid var(--border-color);
+    box-shadow: none;
+    transition: all 0.35s ease;
+}
+
+.contact-info:hover {
+    border-color: var(--accent-blue);
+    box-shadow: var(--glow-blue);
 }
 
 .contact-photo {
-    text-align: center;
-}
-
-.photo-placeholder {
-    width: 200px;
-    height: 200px;
-    background: var(--tertiary-bg);
-    border-radius: 50%;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    margin: 0 auto;
-    border: 2px solid var(--accent-blue);
-    box-shadow: var(--glow-blue);
+    margin-bottom: 0.5rem;
+    position: relative;
 }
 
-.photo-placeholder i {
-    font-size: 4rem;
-    color: var(--accent-blue);
-    margin-bottom: 1rem;
+.profile-card-frame {
+    position: relative;
+    display: inline-block;
+    padding: 5px;
+    background: linear-gradient(135deg, rgba(0, 212, 255, 0.3), rgba(139, 92, 246, 0.2), rgba(0, 255, 136, 0.2));
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+    border-radius: 24px;
+    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
 }
 
-.photo-placeholder span {
-    color: var(--text-secondary);
-    font-size: 0.9rem;
+.profile-card-frame:hover {
+    transform: translateY(-6px) scale(1.02);
+    background: linear-gradient(135deg, rgba(0, 212, 255, 0.85), rgba(139, 92, 246, 0.65), rgba(0, 255, 136, 0.65));
+    box-shadow: 0 15px 40px rgba(0, 212, 255, 0.45), 0 0 30px rgba(0, 255, 136, 0.35);
+}
+
+.profile-img {
+    width: 230px;
+    height: 285px;
+    border-radius: 20px;
+    object-fit: cover;
+    object-position: center 12%;
+    display: block;
+    background: var(--tertiary-bg);
+    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+/* Status Badge */
+.status-badge {
+    position: absolute;
+    bottom: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(10, 10, 10, 0.9);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--accent-blue);
+    color: var(--text-primary);
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-size: 0.78rem;
+    font-family: 'Roboto Mono', monospace;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+    z-index: 2;
+}
+
+.status-badge i {
+    color: var(--accent-green);
+    font-size: 0.55rem;
+    animation: pulse-status 2s infinite;
+}
+
+@keyframes pulse-status {
+    0% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.3; transform: scale(1.3); }
+    100% { opacity: 1; transform: scale(1); }
+}
+
+.contact-details {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 }
 
 .contact-details h2 {
@@ -1203,6 +1264,12 @@ h1, h2, h3, h4, h5, h6 {
     padding: 2rem;
     border-radius: 15px;
     border: 1px solid var(--border-color);
+    box-shadow: none;
+    transition: all 0.35s ease;
+}
+
+.contact-form-container:hover {
+    border-color: var(--accent-blue);
     box-shadow: var(--glow-blue);
 }
 
