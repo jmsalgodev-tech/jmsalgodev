@@ -1,391 +1,216 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Trading Strategies - JMS AlgoDEV</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Explore algorithmic trading strategy examples for Indian markets and forex. Review entry rules, trend and mean-reversion setups, and how to backtest them.">
+    <meta name="theme-color" content="#0b101b">
+    <title>Algorithmic Trading Strategies &amp; Backtesting | JMS AlgoDEV</title>
+    <link rel="canonical" href="https://jmsalgodev.com/strategies.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="JMS AlgoDEV">
+    <meta property="og:title" content="Algorithmic Trading Strategies &amp; Backtesting | JMS AlgoDEV">
+    <meta property="og:description" content="Explore algorithmic trading strategy examples for Indian markets and forex. Review entry rules, trend and mean-reversion setups, and how to backtest them.">
+    <meta property="og:url" content="https://jmsalgodev.com/strategies.html">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Algorithmic Trading Strategies &amp; Backtesting | JMS AlgoDEV">
+    <meta name="twitter:description" content="Explore algorithmic trading strategy examples for Indian markets and forex. Review entry rules, trend and mean-reversion setups, and how to backtest them.">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="styles.css">
-    <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@300;400;500;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="script.js" defer></script>
 </head>
 <body>
-    <!-- Navigation -->
-    <nav class="navbar">
-        <div class="nav-container">
-            <div class="nav-logo">
-                <h2>JMS<span class="accent">AlgoDEV</span></h2>
-            </div>
-            <ul class="nav-menu">
-                <li class="nav-item">
-                    <a href="index.html" class="nav-link">Home</a>
-                </li>
-                <li class="nav-item">
-                    <a href="services.html" class="nav-link">Services</a>
-                </li>
-                <li class="nav-item">
-                    <a href="strategies.html" class="nav-link active">Strategies</a>
-                </li>
-                <li class="nav-item">
-                    <a href="markets.html" class="nav-link">Markets</a>
-                </li>
-                <li class="nav-item">
-                    <a href="about.html" class="nav-link">About</a>
-                </li>
-                <li class="nav-item">
-                    <a href="contact.html" class="nav-link">Contact</a>
-                </li>
-            </ul>
-            <div class="hamburger">
-                <span class="bar"></span>
-                <span class="bar"></span>
-                <span class="bar"></span>
-            </div>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header class="site-header">
+        <div class="container nav-container">
+            <a class="brand" href="index.html" aria-label="JMS AlgoDEV home">
+                <span class="brand-mark" aria-hidden="true"></span>
+                <span class="brand-word">JMS<span>AlgoDEV</span></span>
+            </a>
+            <button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Menu">
+                <span class="nav-toggle-lines" aria-hidden="true"></span>
+            </button>
+            <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+                <a class="nav-link" href="index.html">Home</a>
+                <a class="nav-link" href="services.html">Services</a>
+                <a class="nav-link" href="strategies.html" aria-current="page">Strategies</a>
+                <a class="nav-link" href="markets.html">Markets</a>
+                <a class="nav-link" href="about.html">About</a>
+                <a class="button button-primary nav-cta" href="contact.html">Start a project <span aria-hidden="true">↗</span></a>
+            </nav>
         </div>
-    </nav>
+    </header>
 
-    <!-- Page Header -->
-    <section class="page-header">
-        <div class="container">
-            <h1 class="page-title">Trading Strategies</h1>
-            <p class="page-subtitle">Professional automated trading solutions with proven track records</p>
-        </div>
-    </section>
-
-    <!-- Risk Warning -->
-    <section class="risk-warning">
-        <div class="container">
-            <div class="warning-banner">
-                <div class="warning-icon">
-                    <i class="fas fa-exclamation-triangle"></i>
-                </div>
-                <div class="warning-content">
-                    <h3>⚠️ RISK WARNING</h3>
-                    <p><strong>Trading involves substantial risk of loss and is not suitable for all investors.</strong> Past performance is not indicative of future results. You should carefully consider whether trading is suitable for you in light of your circumstances, knowledge, and financial resources. You may lose some or all of your invested capital, therefore you should not speculate with capital that you cannot afford to lose.</p>
-                    <p><strong>Trade at your own risk.</strong> The strategies shown are for educational purposes only and do not constitute financial advice.</p>
+    <main id="main-content" tabindex="-1">
+        <section class="page-intro">
+            <div class="container">
+                <p class="eyebrow">Strategy library</p>
+                <h1>Algorithmic trading <span class="accent">strategies.</span></h1>
+                <p class="section-copy">Explore the signal, the confirmation and the conditions that keep each setup sidelined. Adapt the examples to the instrument and session you intend to test.</p>
+                <div class="button-group">
+                    <a class="button button-primary" href="#strategy-library">Browse strategies <span aria-hidden="true">↓</span></a>
+                    <a class="button button-secondary" href="index.html#market-terminal">Explore the market simulator <span aria-hidden="true">↗</span></a>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Strategy Categories -->
-    <section class="strategy-categories">
-        <div class="container">
-            <h2 class="section-title">Strategy Categories</h2>
-            <div class="categories-grid">
-                <div class="category-card">
-                    <div class="category-icon">
-                        <i class="fas fa-chart-line"></i>
-                    </div>
-                    <h3>Trend Following</h3>
-                    <p>Strategies that identify and follow market trends</p>
-                </div>
-                <div class="category-card">
-                    <div class="category-icon">
-                        <i class="fas fa-exchange-alt"></i>
-                    </div>
-                    <h3>Mean Reversion</h3>
-                    <p>Strategies that capitalize on price reversals</p>
-                </div>
-                <div class="category-card">
-                    <div class="category-icon">
-                        <i class="fas fa-bolt"></i>
-                    </div>
-                    <h3>Scalping</h3>
-                    <p>High-frequency strategies for quick profits</p>
-                </div>
-                <div class="category-card">
-                    <div class="category-icon">
-                        <i class="fas fa-shield-alt"></i>
-                    </div>
-                    <h3>Risk Management</h3>
-                    <p>Strategies focused on capital preservation</p>
+        <section class="section page-section" id="algo-trading-basics" aria-labelledby="algo-trading-basics-title">
+            <div class="container">
+                <h2 class="section-heading" id="algo-trading-basics-title">What is algorithmic trading?</h2>
+                <div class="card-grid two">
+                    <article class="panel">
+                        <h3>Turn a setup into decisions</h3>
+                        <p>An algorithmic trading strategy uses code to evaluate market data against predefined rules. The program can generate alerts or place and manage orders where the platform supports it. A crossover rule, for example, can wait for a bar to close before it checks for a signal.</p>
+                    </article>
+                    <article class="panel">
+                        <h3>Define when the system should wait</h3>
+                        <p>Test more than the entry rule. Check whether a signal should expire at the end of a session, whether a wide spread should block an order, and what the system should do if an order is rejected.</p>
+                        <a class="text-link" href="algo-trading-development.html">See how we build algo trading software <span aria-hidden="true">↗</span></a>
+                    </article>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Featured Strategies -->
-    <section class="featured-strategies">
-        <div class="container">
-            <h2 class="section-title">Featured Trading Strategies</h2>
-            
-            <!-- Strategy 1: Golden Cross Strategy -->
-            <div class="strategy-card">
-                <div class="strategy-header">
-                    <div class="strategy-info">
-                        <h3>Golden Cross Strategy</h3>
-                        <p class="strategy-type">Trend Following • Forex & Crypto</p>
-                        <div class="strategy-stats">
-                            <span class="stat"><i class="fas fa-chart-line"></i> Win Rate: 68%</span>
-                            <span class="stat"><i class="fas fa-dollar-sign"></i> Avg Return: 12%</span>
-                            <span class="stat"><i class="fas fa-clock"></i> Timeframe: 4H</span>
+        <section class="section page-section" id="strategy-library" aria-labelledby="strategy-library-title" data-filter-group>
+            <div class="container">
+                <h2 class="section-heading" id="strategy-library-title">Pick a setup to inspect</h2>
+                <div class="filter-bar" data-filter-controls role="group" aria-label="Filter strategies" hidden>
+                    <button class="button button-secondary" type="button" data-filter="all" aria-pressed="true">All setups</button>
+                    <button class="button button-secondary" type="button" data-filter="trend" aria-pressed="false">Trend</button>
+                    <button class="button button-secondary" type="button" data-filter="reversion" aria-pressed="false">Mean reversion</button>
+                    <button class="button button-secondary" type="button" data-filter="intraday" aria-pressed="false">Intraday</button>
+                </div>
+                <p class="sr-only" role="status" data-filter-status></p>
+                <div class="detail-list">
+                    <details class="panel detail-item" data-filter-item="trend" open>
+                        <summary><span>Golden cross</span> <span class="tag">Trend</span></summary>
+                        <div class="detail-content">
+                            <p>Check for a crossover between a faster and slower moving average, such as a 50-period average crossing a 200-period average.</p>
+                            <dl class="market-facts">
+                                <div><dt>Define</dt><dd>Which bar closes confirm a cross, how to exit, and whether long and short positions follow the same rules.</dd></div>
+                                <div><dt>Stress-test</dt><dd>Late entries and repeated flips during sideways sessions. Check index and currency results separately.</dd></div>
+                            </dl>
                         </div>
-                    </div>
-                </div>
-                <div class="strategy-description">
-                    <h4>Strategy Overview</h4>
-                    <p>This strategy identifies bullish and bearish market conditions using moving average crossovers. When the 50-period moving average crosses above the 200-period moving average, it generates a buy signal. Conversely, when the 50-period MA crosses below the 200-period MA, it generates a sell signal.</p>
-                    
-                    <div class="strategy-features">
-                        <h4>Key Features</h4>
-                        <ul>
-                            <li><i class="fas fa-check"></i> Automated signal generation</li>
-                            <li><i class="fas fa-check"></i> Built-in risk management</li>
-                            <li><i class="fas fa-check"></i> Multi-timeframe analysis</li>
-                            <li><i class="fas fa-check"></i> Real-time alerts</li>
-                        </ul>
-                    </div>
-                    
-                    <div class="strategy-risks">
-                        <h4>⚠️ Risk Factors</h4>
-                        <ul>
-                            <li><i class="fas fa-exclamation-triangle"></i> Lagging indicator - may miss early signals</li>
-                            <li><i class="fas fa-exclamation-triangle"></i> Whipsaws in sideways markets</li>
-                            <li><i class="fas fa-exclamation-triangle"></i> Requires trend confirmation</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Strategy 2: RSI Divergence Strategy -->
-            <div class="strategy-card">
-                <div class="strategy-header">
-                    <div class="strategy-info">
-                        <h3>RSI Divergence Strategy</h3>
-                        <p class="strategy-type">Mean Reversion • Forex & Stocks</p>
-                        <div class="strategy-stats">
-                            <span class="stat"><i class="fas fa-chart-line"></i> Win Rate: 72%</span>
-                            <span class="stat"><i class="fas fa-dollar-sign"></i> Avg Return: 8%</span>
-                            <span class="stat"><i class="fas fa-clock"></i> Timeframe: 1H</span>
+                    </details>
+                    <details class="panel detail-item" data-filter-item="reversion">
+                        <summary><span>RSI divergence</span> <span class="tag">Mean reversion</span></summary>
+                        <div class="detail-content">
+                            <p>Compare price swings with swings in the Relative Strength Index. A lower RSI high against a higher price high can flag weakening momentum.</p>
+                            <dl class="market-facts">
+                                <div><dt>Define</dt><dd>How swing points are confirmed, how far apart they can be and which follow-up signal is required.</dd></div>
+                                <div><dt>Stress-test</dt><dd>Signals that repeat while the original trend continues. Use only pivot information available at the time.</dd></div>
+                            </dl>
                         </div>
-                    </div>
-                </div>
-                <div class="strategy-description">
-                    <h4>Strategy Overview</h4>
-                    <p>This strategy identifies potential reversal points by detecting divergences between price action and RSI momentum. When price makes higher highs but RSI makes lower highs (bearish divergence), it signals a potential reversal. The opposite is true for bullish divergence.</p>
-                    
-                    <div class="strategy-features">
-                        <h4>Key Features</h4>
-                        <ul>
-                            <li><i class="fas fa-check"></i> Early reversal detection</li>
-                            <li><i class="fas fa-check"></i> Momentum analysis</li>
-                            <li><i class="fas fa-check"></i> Custom RSI parameters</li>
-                            <li><i class="fas fa-check"></i> Divergence confirmation</li>
-                        </ul>
-                    </div>
-                    
-                    <div class="strategy-risks">
-                        <h4>⚠️ Risk Factors</h4>
-                        <ul>
-                            <li><i class="fas fa-exclamation-triangle"></i> False divergence signals</li>
-                            <li><i class="fas fa-exclamation-triangle"></i> Requires strong trend for accuracy</li>
-                            <li><i class="fas fa-exclamation-triangle"></i> May generate late signals</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Strategy 3: Scalping Strategy -->
-            <div class="strategy-card">
-                <div class="strategy-header">
-                    <div class="strategy-info">
-                        <h3>High-Frequency Scalping</h3>
-                        <p class="strategy-type">Scalping • Forex & Crypto</p>
-                        <div class="strategy-stats">
-                            <span class="stat"><i class="fas fa-chart-line"></i> Win Rate: 58%</span>
-                            <span class="stat"><i class="fas fa-dollar-sign"></i> Avg Return: 15%</span>
-                            <span class="stat"><i class="fas fa-clock"></i> Timeframe: 1M</span>
+                    </details>
+                    <details class="panel detail-item" data-filter-item="trend intraday">
+                        <summary><span>Range breakout</span> <span class="tag">Trend · Intraday</span></summary>
+                        <div class="detail-content">
+                            <p>Watch for a close beyond a defined opening range or prior support and resistance level.</p>
+                            <dl class="market-facts">
+                                <div><dt>Define</dt><dd>Range boundaries, a bar-close confirmation, the next tradable price and a rule for false breakouts.</dd></div>
+                                <div><dt>Stress-test</dt><dd>Gaps and spread widening around an open or data release. Use volume confirmation only where the feed supports it.</dd></div>
+                            </dl>
                         </div>
-                    </div>
-                </div>
-                <div class="strategy-description">
-                    <h4>Strategy Overview</h4>
-                    <p>This high-frequency strategy captures small price movements using technical indicators and market microstructure analysis. It operates on very short timeframes (1-5 minutes) and aims to profit from small price fluctuations throughout the trading session.</p>
-                    
-                    <div class="strategy-features">
-                        <h4>Key Features</h4>
-                        <ul>
-                            <li><i class="fas fa-check"></i> Ultra-fast execution</li>
-                            <li><i class="fas fa-check"></i> Low latency requirements</li>
-                            <li><i class="fas fa-check"></i> Tight stop losses</li>
-                            <li><i class="fas fa-check"></i> High-frequency signals</li>
-                        </ul>
-                    </div>
-                    
-                    <div class="strategy-risks">
-                        <h4>⚠️ Risk Factors</h4>
-                        <ul>
-                            <li><i class="fas fa-exclamation-triangle"></i> High transaction costs</li>
-                            <li><i class="fas fa-exclamation-triangle"></i> Requires fast execution</li>
-                            <li><i class="fas fa-exclamation-triangle"></i> Market noise sensitivity</li>
-                            <li><i class="fas fa-exclamation-triangle"></i> Slippage impact</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Strategy 4: Grid Trading Strategy -->
-            <div class="strategy-card">
-                <div class="strategy-header">
-                    <div class="strategy-info">
-                        <h3>Grid Trading Strategy</h3>
-                        <p class="strategy-type">Range Trading • Crypto & Forex</p>
-                        <div class="strategy-stats">
-                            <span class="stat"><i class="fas fa-chart-line"></i> Win Rate: 65%</span>
-                            <span class="stat"><i class="fas fa-dollar-sign"></i> Avg Return: 10%</span>
-                            <span class="stat"><i class="fas fa-clock"></i> Timeframe: 4H</span>
+                    </details>
+                    <details class="panel detail-item" data-filter-item="intraday">
+                        <summary><span>Short-timeframe scalping</span> <span class="tag">Intraday</span></summary>
+                        <div class="detail-content">
+                            <p>Look for short-lived price moves using tightly specified entries, exits and time limits.</p>
+                            <dl class="market-facts">
+                                <div><dt>Define</dt><dd>Trade frequency limits, when to stop for the session and how orders should behave when a fill is delayed.</dd></div>
+                                <div><dt>Stress-test</dt><dd>How spread, fees, slippage and latency affect short holding periods.</dd></div>
+                            </dl>
                         </div>
-                    </div>
-                </div>
-                <div class="strategy-description">
-                    <h4>Strategy Overview</h4>
-                    <p>This strategy places buy and sell orders at predetermined price levels (grid) to profit from price oscillations within a range. When price moves up, it sells at higher grid levels. When price moves down, it buys at lower grid levels.</p>
-                    
-                    <div class="strategy-features">
-                        <h4>Key Features</h4>
-                        <ul>
-                            <li><i class="fas fa-check"></i> Automated grid placement</li>
-                            <li><i class="fas fa-check"></i> Range-bound market optimization</li>
-                            <li><i class="fas fa-check"></i> Risk distribution</li>
-                            <li><i class="fas fa-check"></i> Continuous operation</li>
-                        </ul>
-                    </div>
-                    
-                    <div class="strategy-risks">
-                        <h4>⚠️ Risk Factors</h4>
-                        <ul>
-                            <li><i class="fas fa-exclamation-triangle"></i> Trending market losses</li>
-                            <li><i class="fas fa-exclamation-triangle"></i> Capital requirements</li>
-                            <li><i class="fas fa-exclamation-triangle"></i> Grid level optimization</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Strategy 5: Breakout Strategy -->
-            <div class="strategy-card">
-                <div class="strategy-header">
-                    <div class="strategy-info">
-                        <h3>Breakout Strategy</h3>
-                        <p class="strategy-type">Momentum • Forex & Stocks</p>
-                        <div class="strategy-stats">
-                            <span class="stat"><i class="fas fa-chart-line"></i> Win Rate: 62%</span>
-                            <span class="stat"><i class="fas fa-dollar-sign"></i> Avg Return: 18%</span>
-                            <span class="stat"><i class="fas fa-clock"></i> Timeframe: 1H</span>
+                    </details>
+                    <details class="panel detail-item" data-filter-item="reversion">
+                        <summary><span>Grid trading</span> <span class="tag">Mean reversion</span></summary>
+                        <div class="detail-content">
+                            <p>Model orders arranged at preset price levels and record the exposure as successive levels fill.</p>
+                            <dl class="market-facts">
+                                <div><dt>Define</dt><dd>Grid spacing, position and order limits, and when remaining orders are cancelled.</dd></div>
+                                <div><dt>Stress-test</dt><dd>Extended directional moves, price gaps and the risk of accumulating positions against the trend.</dd></div>
+                            </dl>
                         </div>
-                    </div>
-                </div>
-                <div class="strategy-description">
-                    <h4>Strategy Overview</h4>
-                    <p>This strategy identifies and trades breakouts from key support and resistance levels. It waits for price to break above resistance or below support with increased volume, then enters in the direction of the breakout.</p>
-                    
-                    <div class="strategy-features">
-                        <h4>Key Features</h4>
-                        <ul>
-                            <li><i class="fas fa-check"></i> Key level identification</li>
-                            <li><i class="fas fa-check"></i> Volume confirmation</li>
-                            <li><i class="fas fa-check"></i> False breakout filtering</li>
-                            <li><i class="fas fa-check"></i> Momentum analysis</li>
-                        </ul>
-                    </div>
-                    
-                    <div class="strategy-risks">
-                        <h4>⚠️ Risk Factors</h4>
-                        <ul>
-                            <li><i class="fas fa-exclamation-triangle"></i> False breakout signals</li>
-                            <li><i class="fas fa-exclamation-triangle"></i> Whipsaw losses</li>
-                            <li><i class="fas fa-exclamation-triangle"></i> Late entry risks</li>
-                        </ul>
-                    </div>
+                    </details>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Strategy Performance -->
-    <section class="strategy-performance">
+        <section class="section page-section" aria-labelledby="review-title">
+            <div class="container">
+                <h2 class="section-heading" id="review-title">What to review in a backtest</h2>
+                <div class="card-grid three">
+                    <article class="panel" data-reveal>
+                        <h3>Drawdown and exposure</h3>
+                        <p>Inspect declines from prior peaks, time spent in a trade and concentration across symbols.</p>
+                    </article>
+                    <article class="panel" data-reveal>
+                        <h3>Costs and fills</h3>
+                        <p>Record spread, fees and slippage assumptions. Review how fills are modeled when a price jumps.</p>
+                    </article>
+                    <article class="panel" data-reveal>
+                        <h3>Robustness</h3>
+                        <p>Review trade counts, test nearby settings and reserve unseen data for a separate check.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section page-section" aria-labelledby="strategy-brief-title">
+            <div class="container">
+                <div class="panel page-cta" data-reveal>
+                    <div>
+                        <h2 id="strategy-brief-title">Have a rule set of your own?</h2>
+                        <p>Send the instrument, timeframe and a few examples of signals you want the script to capture.</p>
+                    </div>
+                    <a class="button button-primary" href="contact.html?project=automation">Share your rules <span aria-hidden="true">↗</span></a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
         <div class="container">
-            <h2 class="section-title">Strategy Performance Metrics</h2>
-            <div class="performance-grid">
-                <div class="performance-card">
-                    <div class="metric-icon">
-                        <i class="fas fa-chart-line"></i>
-                    </div>
-                    <div class="metric-value">68%</div>
-                    <div class="metric-label">Average Win Rate</div>
+            <div class="footer-main">
+                <div>
+                    <a class="brand" href="index.html" aria-label="JMS AlgoDEV home">
+                        <span class="brand-mark" aria-hidden="true"></span>
+                        <span class="brand-word">JMS<span>AlgoDEV</span></span>
+                    </a>
+                    <p>Trading software for Indian markets and global forex.</p>
                 </div>
-                <div class="performance-card">
-                    <div class="metric-icon">
-                        <i class="fas fa-dollar-sign"></i>
-                    </div>
-                    <div class="metric-value">12.5%</div>
-                    <div class="metric-label">Average Monthly Return</div>
-                </div>
-                <div class="performance-card">
-                    <div class="metric-icon">
-                        <i class="fas fa-shield-alt"></i>
-                    </div>
-                    <div class="metric-value">1.8</div>
-                    <div class="metric-label">Risk-Reward Ratio</div>
-                </div>
-                <div class="performance-card">
-                    <div class="metric-icon">
-                        <i class="fas fa-clock"></i>
-                    </div>
-                    <div class="metric-value">24/7</div>
-                    <div class="metric-label">Monitoring</div>
-                </div>
+                <nav class="footer-links" aria-label="Explore JMS AlgoDEV">
+                    <strong>Explore</strong>
+                    <a href="services.html">Services</a>
+                    <a href="algo-trading-development.html">Algo trading development</a>
+                    <a href="expert-advisor-development.html">MT5 EA development</a>
+                    <a href="strategies.html">Strategies</a>
+                    <a href="markets.html">Markets</a>
+                    <a href="about.html">About</a>
+                </nav>
+                <nav class="footer-links" aria-label="Contact links">
+                    <strong>Connect</strong>
+                    <a href="contact.html">Contact</a>
+                    <a href="https://t.me/MitranThanasingh" target="_blank" rel="noopener noreferrer">Telegram <span aria-hidden="true">↗</span></a>
+                    <a href="https://www.linkedin.com/in/mitran-thanasingh-0588b8179/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+                </nav>
             </div>
-        </div>
-    </section>
-
-    <!-- CTA Section -->
-    <section class="cta">
-        <div class="container">
-            <div class="cta-content">
-                <h2>Ready to Implement These Strategies?</h2>
-                <p>Get professional automation for your trading strategies with our expert development services.</p>
-                <a href="contact.html" class="btn btn-primary btn-large">Get Started Today</a>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-section">
-                    <h3>JMS<span class="accent">AlgoDEV</span></h3>
-                    <p>Empowering traders with cutting-edge automation technology.</p>
-                </div>
-                <div class="footer-section">
-                    <h4>Services</h4>
-                    <ul>
-                        <li><a href="services.html">Custom Indicators</a></li>
-                        <li><a href="services.html">Expert Advisors</a></li>
-                        <li><a href="services.html">Strategy Automation</a></li>
-                        <li><a href="services.html">Backtesting</a></li>
-                    </ul>
-                </div>
-                <div class="footer-section">
-                    <h4>Connect</h4>
-                    <div class="social-links">
-                        <a href="https://www.linkedin.com/in/mitran-thanasingh-0588b8179?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank" rel="noopener noreferrer" class="social-link"><i class="fab fa-linkedin"></i></a>
-                        <a href="https://t.me/MitranThanasingh" target="_blank" rel="noopener noreferrer" class="social-link"><i class="fab fa-telegram"></i></a>
+            <section class="footer-risk" aria-labelledby="india-risk-title">
+                <h2 id="india-risk-title">Trading risk for users in India</h2>
+                <div class="footer-risk-grid">
+                    <div>
+                        <h3>Equities, futures and options</h3>
+                        <p>Trading can result in substantial losses. Leverage can magnify those losses, and margin shortfalls can lead to forced position closures. Read the risk disclosures for each product before trading. <a href="https://www.sebi.gov.in/media-and-notifications/press-releases/sep-2024/updated-sebi-study-reveals-93-of-individual-traders-incurred-losses-in-equity-fando-between-fy22-and-fy24-aggregate-losses-exceed-1-8-lakh-crores-over-three-years_86906.html" target="_blank" rel="noopener noreferrer">SEBI study on equity F&amp;O losses</a>.</p>
+                    </div>
+                    <div>
+                        <h3>Forex for residents of India</h3>
+                        <p>FEMA limits forex transactions to permitted purposes and authorised persons. If you transact electronically, check that your venue is an RBI-authorised platform or a recognised Indian stock exchange operating under applicable RBI rules. <a href="https://www.rbi.org.in/scripts/FAQView.aspx?Id=146" target="_blank" rel="noopener noreferrer">RBI forex FAQ</a> · <a href="https://www.rbi.org.in/scripts/bs_viewcontent.aspx?Id=4235" target="_blank" rel="noopener noreferrer">RBI Alert List</a>.</p>
                     </div>
                 </div>
-            </div>
-            <div class="footer-bottom">
-                <p class="disclaimer">
-                    Trading involves risk. Past performance is not indicative of future results. 
-                    Please trade responsibly and only invest what you can afford to lose.
-                </p>
-                <p>&copy; 2024 JMS AlgoDEV. All rights reserved.</p>
-            </div>
+                <p class="footer-risk-note">Charts and examples are for information only. Automated strategies can be affected by price gaps, slippage, rejected orders and outages. Backtests and past results offer no guarantee of future performance.</p>
+            </section>
+            <div class="footer-bottom"><p>© 2026 JMS AlgoDEV</p></div>
         </div>
     </footer>
-
-    <script src="script.js"></script>
 </body>
 </html>

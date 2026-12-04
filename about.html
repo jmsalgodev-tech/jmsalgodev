@@ -1,238 +1,147 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>About Us - JMS AlgoDEV</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Meet Mitran Thanasingh, founder and lead developer at JMS AlgoDEV, and learn how the studio builds and tests custom algorithmic trading software.">
+    <meta name="theme-color" content="#0b101b">
+    <title>About JMS AlgoDEV | Algorithmic Trading Studio</title>
+    <link rel="canonical" href="https://jmsalgodev.com/about.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="JMS AlgoDEV">
+    <meta property="og:title" content="About JMS AlgoDEV | Algorithmic Trading Studio">
+    <meta property="og:description" content="Meet Mitran Thanasingh, founder and lead developer at JMS AlgoDEV, and learn how the studio builds and tests custom algorithmic trading software.">
+    <meta property="og:url" content="https://jmsalgodev.com/about.html">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="About JMS AlgoDEV | Algorithmic Trading Studio">
+    <meta name="twitter:description" content="Meet Mitran Thanasingh, founder and lead developer at JMS AlgoDEV, and learn how the studio builds and tests custom algorithmic trading software.">
+    <meta property="og:image" content="https://jmsalgodev.com/mitran.jpeg">
+    <meta property="og:image:alt" content="Mitran Thanasingh, founder of JMS AlgoDEV">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="styles.css">
-    <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@300;400;500;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="script.js" defer></script>
 </head>
 <body>
-    <!-- Navigation -->
-    <nav class="navbar">
-        <div class="nav-container">
-            <div class="nav-logo">
-                <h2>JMS<span class="accent">AlgoDEV</span></h2>
-            </div>
-            <ul class="nav-menu">
-                <li class="nav-item">
-                    <a href="index.html" class="nav-link">Home</a>
-                </li>
-                <li class="nav-item">
-                    <a href="services.html" class="nav-link">Services</a>
-                </li>
-                <li class="nav-item">
-                    <a href="strategies.html" class="nav-link">Strategies</a>
-                </li>
-                <li class="nav-item">
-                    <a href="markets.html" class="nav-link">Markets</a>
-                </li>
-                <li class="nav-item">
-                    <a href="about.html" class="nav-link active">About</a>
-                </li>
-                <li class="nav-item">
-                    <a href="contact.html" class="nav-link">Contact</a>
-                </li>
-            </ul>
-            <div class="hamburger">
-                <span class="bar"></span>
-                <span class="bar"></span>
-                <span class="bar"></span>
-            </div>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header class="site-header">
+        <div class="container nav-container">
+            <a class="brand" href="index.html" aria-label="JMS AlgoDEV home">
+                <span class="brand-mark" aria-hidden="true"></span>
+                <span class="brand-word">JMS<span>AlgoDEV</span></span>
+            </a>
+            <button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Menu">
+                <span class="nav-toggle-lines" aria-hidden="true"></span>
+            </button>
+            <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+                <a class="nav-link" href="index.html">Home</a>
+                <a class="nav-link" href="services.html">Services</a>
+                <a class="nav-link" href="strategies.html">Strategies</a>
+                <a class="nav-link" href="markets.html">Markets</a>
+                <a class="nav-link" href="about.html" aria-current="page">About</a>
+                <a class="button button-primary nav-cta" href="contact.html">Start a project <span aria-hidden="true">↗</span></a>
+            </nav>
         </div>
-    </nav>
+    </header>
 
-    <!-- Page Header -->
-    <section class="page-header">
-        <div class="container">
-            <h1 class="page-title">About Us</h1>
-            <p class="page-subtitle">Passionate about algorithmic trading and automation</p>
-        </div>
-    </section>
+    <main id="main-content" tabindex="-1">
+        <section class="page-intro">
+            <div class="container">
+                <p class="eyebrow">About JMS AlgoDEV</p>
+                <h1>Trading rules should be <span class="accent">clear enough to test.</span></h1>
+                <p class="section-copy">We help traders turn chart setups and manual decisions into software they can inspect, test and use in their own workflows.</p>
+            </div>
+        </section>
 
-    <!-- Mission Section -->
-    <section class="mission">
-        <div class="container">
-            <div class="mission-content">
-                <div class="mission-text">
-                    <h2>Our Mission</h2>
-                    <p class="mission-statement">
-                        <strong>Helping traders automate, optimize, and scale strategies</strong> through cutting-edge technology and deep market expertise.
-                    </p>
-                    <p>
-                        We believe that successful trading is not just about having the right strategy, but about having the right tools to execute that strategy consistently and efficiently. Our mission is to bridge the gap between trading ideas and automated execution, making sophisticated trading strategies accessible to traders of all levels.
-                    </p>
-                </div>
-                <div class="mission-visual">
-                    <div class="mission-illustration">
-                        <h3>Built For Results</h3>
-                        <p>We transform your ideas into reliable, automated trading systems that scale with you.</p>
+        <section class="section page-section" aria-labelledby="founder-title">
+            <div class="container">
+                <article class="panel about-profile" data-reveal>
+                    <img class="profile-image" src="mitran.jpeg" alt="Mitran Thanasingh" width="1113" height="1413">
+                    <div>
+                        <p class="eyebrow">Founder and lead developer</p>
+                        <h2 class="section-heading" id="founder-title">Mitran Thanasingh</h2>
+                        <p>JMS AlgoDEV started with a straightforward problem. A trader might recognize a setup by eye, yet leave critical details implicit when describing it. Turning that setup into code requires deciding exactly when a signal is valid, when an order is allowed and what happens when the market behaves differently than expected.</p>
+                        <p>That conversation shapes our work across custom indicators, MetaTrader 5 Expert Advisors and strategy automation.</p>
+                        <a class="text-link" href="contact.html">Talk to Mitran <span aria-hidden="true">↗</span></a>
                     </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="section page-section" aria-labelledby="working-principles">
+            <div class="container">
+                <h2 class="section-heading" id="working-principles">How we work</h2>
+                <div class="card-grid three">
+                    <article class="panel" data-reveal>
+                        <h3>Start with examples</h3>
+                        <p>A valid setup, an invalid setup and an awkward edge case give us something concrete to implement and review together.</p>
+                    </article>
+                    <article class="panel" data-reveal>
+                        <h3>Build for the instrument</h3>
+                        <p>Indian exchange hours and forex session changes affect when signals and orders can run. We account for those differences in the rules.</p>
+                    </article>
+                    <article class="panel" data-reveal>
+                        <h3>Make the logic inspectable</h3>
+                        <p>Inputs, risk limits and useful logs give you a way to understand what your system is doing and why.</p>
+                    </article>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Story Section -->
-    <section class="story">
-        <div class="container">
-            <div class="story-content">
-                <h2>Our Story</h2>
-                <div class="story-text">
-                    <p>
-                        <strong>We are quant developers passionate about algorithmic trading.</strong> Our journey began when we realized that many traders had brilliant strategies but lacked the technical expertise to automate them effectively.
-                    </p>
-                    <p>
-                        With backgrounds in quantitative finance, software engineering, and algorithmic trading, our team combines deep market knowledge with cutting-edge technology to create solutions that work in real market conditions.
-                    </p>
-                    <p>
-                        Over the years, we've helped hundreds of traders transform their manual strategies into profitable automated systems, from simple indicators to complex multi-asset trading algorithms.
-                    </p>
+        <section class="section page-section" aria-labelledby="about-brief-title">
+            <div class="container">
+                <div class="panel page-cta" data-reveal>
+                    <div>
+                        <h2 id="about-brief-title">Start with a chart or a rulebook</h2>
+                        <p>Tell us which parts of your trading process you want to make repeatable.</p>
+                    </div>
+                    <a class="button button-primary" href="contact.html">Discuss a build <span aria-hidden="true">↗</span></a>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
+    </main>
 
-    <!-- Team Section -->
-    <section class="team">
+    <footer class="site-footer">
         <div class="container">
-            <h2 class="section-title">Meet Our Team</h2>
-            <div class="team-grid">
-                <div class="team-member">
-                    <div class="member-avatar">
-                        <i class="fas fa-user"></i>
-                    </div>
-                    <h3>Quantitative Developers</h3>
-                    <p>Expert developers with deep knowledge of financial markets and algorithmic trading systems.</p>
+            <div class="footer-main">
+                <div>
+                    <a class="brand" href="index.html" aria-label="JMS AlgoDEV home">
+                        <span class="brand-mark" aria-hidden="true"></span>
+                        <span class="brand-word">JMS<span>AlgoDEV</span></span>
+                    </a>
+                    <p>Trading software for Indian markets and global forex.</p>
                 </div>
-                <div class="team-member">
-                    <div class="member-avatar">
-                        <i class="fas fa-chart-line"></i>
-                    </div>
-                    <h3>Strategy Analysts</h3>
-                    <p>Experienced traders who understand market dynamics and can optimize strategies for maximum performance.</p>
-                </div>
-                <div class="team-member">
-                    <div class="member-avatar">
-                        <i class="fas fa-cogs"></i>
-                    </div>
-                    <h3>System Engineers</h3>
-                    <p>Technical experts who ensure our solutions are robust, scalable, and reliable in live trading environments.</p>
-                </div>
+                <nav class="footer-links" aria-label="Explore JMS AlgoDEV">
+                    <strong>Explore</strong>
+                    <a href="services.html">Services</a>
+                    <a href="algo-trading-development.html">Algo trading development</a>
+                    <a href="expert-advisor-development.html">MT5 EA development</a>
+                    <a href="strategies.html">Strategies</a>
+                    <a href="markets.html">Markets</a>
+                    <a href="about.html">About</a>
+                </nav>
+                <nav class="footer-links" aria-label="Contact links">
+                    <strong>Connect</strong>
+                    <a href="contact.html">Contact</a>
+                    <a href="https://t.me/MitranThanasingh" target="_blank" rel="noopener noreferrer">Telegram <span aria-hidden="true">↗</span></a>
+                    <a href="https://www.linkedin.com/in/mitran-thanasingh-0588b8179/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+                </nav>
             </div>
-        </div>
-    </section>
-
-    <!-- Values Section -->
-    <section class="values">
-        <div class="container">
-            <h2 class="section-title">Our Values</h2>
-            <div class="values-grid">
-                <div class="value-item">
-                    <div class="value-icon">
-                        <i class="fas fa-shield-alt"></i>
+            <section class="footer-risk" aria-labelledby="india-risk-title">
+                <h2 id="india-risk-title">Trading risk for users in India</h2>
+                <div class="footer-risk-grid">
+                    <div>
+                        <h3>Equities, futures and options</h3>
+                        <p>Trading can result in substantial losses. Leverage can magnify those losses, and margin shortfalls can lead to forced position closures. Read the risk disclosures for each product before trading. <a href="https://www.sebi.gov.in/media-and-notifications/press-releases/sep-2024/updated-sebi-study-reveals-93-of-individual-traders-incurred-losses-in-equity-fando-between-fy22-and-fy24-aggregate-losses-exceed-1-8-lakh-crores-over-three-years_86906.html" target="_blank" rel="noopener noreferrer">SEBI study on equity F&amp;O losses</a>.</p>
                     </div>
-                    <h3>Reliability</h3>
-                    <p>We build robust systems that perform consistently across different market conditions and timeframes.</p>
-                </div>
-                <div class="value-item">
-                    <div class="value-icon">
-                        <i class="fas fa-lightbulb"></i>
-                    </div>
-                    <h3>Innovation</h3>
-                    <p>We continuously explore new technologies and methodologies to stay ahead of market trends.</p>
-                </div>
-                <div class="value-item">
-                    <div class="value-icon">
-                        <i class="fas fa-handshake"></i>
-                    </div>
-                    <h3>Partnership</h3>
-                    <p>We work closely with our clients to understand their needs and deliver solutions that exceed expectations.</p>
-                </div>
-                <div class="value-item">
-                    <div class="value-icon">
-                        <i class="fas fa-graduation-cap"></i>
-                    </div>
-                    <h3>Education</h3>
-                    <p>We believe in empowering our clients with knowledge and understanding of their automated systems.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Stats Section -->
-    <section class="stats">
-        <div class="container">
-            <div class="stats-grid">
-                <div class="stat-item">
-                    <div class="stat-number">500+</div>
-                    <div class="stat-label">Successful Implementations</div>
-                </div>
-                <div class="stat-item">
-                    <div class="stat-number">98%</div>
-                    <div class="stat-label">Client Satisfaction Rate</div>
-                </div>
-                <div class="stat-item">
-                    <div class="stat-number">24/7</div>
-                    <div class="stat-label">Support & Monitoring</div>
-                </div>
-                <div class="stat-item">
-                    <div class="stat-number">5+</div>
-                    <div class="stat-label">Years of Experience</div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- CTA Section -->
-    <section class="cta">
-        <div class="container">
-            <div class="cta-content">
-                <h2>Ready to Work With Us?</h2>
-                <p>Let's discuss how we can help automate and optimize your trading strategies.</p>
-                <a href="contact.html" class="btn btn-primary btn-large">Get In Touch</a>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-section">
-                    <h3>JMS<span class="accent">AlgoDEV</span></h3>
-                    <p>Empowering traders with cutting-edge automation technology.</p>
-                </div>
-                <div class="footer-section">
-                    <h4>Services</h4>
-                    <ul>
-                        <li><a href="services.html">Custom Indicators</a></li>
-                        <li><a href="services.html">Expert Advisors</a></li>
-                        <li><a href="services.html">Strategy Automation</a></li>
-                        <li><a href="services.html">Backtesting</a></li>
-                    </ul>
-                </div>
-                <div class="footer-section">
-                    <h4>Connect</h4>
-                    <div class="social-links">
-                        <a href="https://www.linkedin.com/in/mitran-thanasingh-0588b8179?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank" rel="noopener noreferrer" class="social-link"><i class="fab fa-linkedin"></i></a>
-                        <a href="https://t.me/MitranThanasingh" target="_blank" rel="noopener noreferrer" class="social-link"><i class="fab fa-telegram"></i></a>
+                    <div>
+                        <h3>Forex for residents of India</h3>
+                        <p>FEMA limits forex transactions to permitted purposes and authorised persons. If you transact electronically, check that your venue is an RBI-authorised platform or a recognised Indian stock exchange operating under applicable RBI rules. <a href="https://www.rbi.org.in/scripts/FAQView.aspx?Id=146" target="_blank" rel="noopener noreferrer">RBI forex FAQ</a> · <a href="https://www.rbi.org.in/scripts/bs_viewcontent.aspx?Id=4235" target="_blank" rel="noopener noreferrer">RBI Alert List</a>.</p>
                     </div>
                 </div>
-            </div>
-            <div class="footer-bottom">
-                <p class="disclaimer">
-                    Trading involves risk. Past performance is not indicative of future results. 
-                    Please trade responsibly and only invest what you can afford to lose.
-                </p>
-                <p>&copy; 2024 JMS AlgoDEV. All rights reserved.</p>
-            </div>
+                <p class="footer-risk-note">Charts and examples are for information only. Automated strategies can be affected by price gaps, slippage, rejected orders and outages. Backtests and past results offer no guarantee of future performance.</p>
+            </section>
+            <div class="footer-bottom"><p>© 2026 JMS AlgoDEV</p></div>
         </div>
     </footer>
-
-    <script src="script.js"></script>
 </body>
 </html>
-

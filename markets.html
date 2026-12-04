@@ -1,299 +1,211 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Forex vs Indian Markets - JMS AlgoDEV</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Compare Indian markets and forex for algorithmic trading, including session rules, order sizing and costs. Try sample instruments in the market simulator.">
+    <meta name="theme-color" content="#0b101b">
+    <title>Indian Markets &amp; Forex for Algo Trading | JMS AlgoDEV</title>
+    <link rel="canonical" href="https://jmsalgodev.com/markets.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="JMS AlgoDEV">
+    <meta property="og:title" content="Indian Markets &amp; Forex for Algo Trading | JMS AlgoDEV">
+    <meta property="og:description" content="Compare Indian markets and forex for algorithmic trading, including session rules, order sizing and costs. Try sample instruments in the market simulator.">
+    <meta property="og:url" content="https://jmsalgodev.com/markets.html">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Indian Markets &amp; Forex for Algo Trading | JMS AlgoDEV">
+    <meta name="twitter:description" content="Compare Indian markets and forex for algorithmic trading, including session rules, order sizing and costs. Try sample instruments in the market simulator.">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="styles.css">
-    <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@300;400;500;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="script.js" defer></script>
 </head>
 <body>
-    <!-- Navigation -->
-    <nav class="navbar">
-        <div class="nav-container">
-            <div class="nav-logo">
-                <h2>JMS<span class="accent">AlgoDEV</span></h2>
-            </div>
-            <ul class="nav-menu">
-                <li class="nav-item">
-                    <a href="index.html" class="nav-link">Home</a>
-                </li>
-                <li class="nav-item">
-                    <a href="services.html" class="nav-link">Services</a>
-                </li>
-                <li class="nav-item">
-                    <a href="strategies.html" class="nav-link">Strategies</a>
-                </li>
-                <li class="nav-item">
-                    <a href="markets.html" class="nav-link active">Markets</a>
-                </li>
-                <li class="nav-item">
-                    <a href="about.html" class="nav-link">About</a>
-                </li>
-                <li class="nav-item">
-                    <a href="contact.html" class="nav-link">Contact</a>
-                </li>
-            </ul>
-            <div class="hamburger">
-                <span class="bar"></span>
-                <span class="bar"></span>
-                <span class="bar"></span>
-            </div>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header class="site-header">
+        <div class="container nav-container">
+            <a class="brand" href="index.html" aria-label="JMS AlgoDEV home">
+                <span class="brand-mark" aria-hidden="true"></span>
+                <span class="brand-word">JMS<span>AlgoDEV</span></span>
+            </a>
+            <button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Menu">
+                <span class="nav-toggle-lines" aria-hidden="true"></span>
+            </button>
+            <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+                <a class="nav-link" href="index.html">Home</a>
+                <a class="nav-link" href="services.html">Services</a>
+                <a class="nav-link" href="strategies.html">Strategies</a>
+                <a class="nav-link" href="markets.html" aria-current="page">Markets</a>
+                <a class="nav-link" href="about.html">About</a>
+                <a class="button button-primary nav-cta" href="contact.html">Start a project <span aria-hidden="true">↗</span></a>
+            </nav>
         </div>
-    </nav>
+    </header>
 
-    <!-- Page Header -->
-    <section class="page-header markets-header">
-        <div class="container">
-            <p class="eyebrow">JMS Intelligence Hub</p>
-            <h1 class="page-title">Forex vs Indian Capital Markets</h1>
-            <p class="page-subtitle markets-lead">
-                Understand the structural, regulatory, and operational differences between the global foreign exchange market
-                and India's domestic equity & derivative ecosystem before automating your strategy.
-            </p>
-            <div class="hero-highlights">
-                <div class="highlight-card">
-                    <span class="label">24/5</span>
-                    <p>Forex trading window (global)</p>
-                </div>
-                <div class="highlight-card">
-                    <span class="label">SEBI + RBI</span>
-                    <p>Primary regulators for Indian residents</p>
-                </div>
-                <div class="highlight-card">
-                    <span class="label">6.6T USD</span>
-                    <p>Average daily forex turnover (BIS 2022)</p>
+    <main id="main-content" tabindex="-1">
+        <section class="page-intro">
+            <div class="container">
+                <p class="eyebrow">Market guide</p>
+                <h1>Algo trading for <span class="accent">India and forex.</span></h1>
+                <p class="section-copy">Indian indices and global currency pairs have different sessions, pricing and order rules. Start with the market details your strategy needs to handle.</p>
+                <div class="button-group">
+                    <a class="button button-primary" href="#market-coverage">Explore market coverage <span aria-hidden="true">↓</span></a>
+                    <a class="button button-secondary" href="#market-quotes">Browse simulated instruments <span aria-hidden="true">↓</span></a>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Definitions -->
-    <section class="definition-section">
-        <div class="container">
-            <div class="definition-grid">
-                <div class="definition-card">
-                    <p class="eyebrow">Global Market</p>
-                    <h2>What is Forex?</h2>
-                    <p>The foreign exchange market (FX) is a decentralized, over-the-counter marketplace where currencies are exchanged.
-                        Participants include banks, hedge funds, corporations, and retail traders. Pricing is influenced by macroeconomics,
-                        interest-rate expectations, and cross-border capital flows.</p>
-                    <ul>
-                        <li><i class="fas fa-check"></i> Operates 24 hours, Monday to Friday</li>
-                        <li><i class="fas fa-check"></i> Traded in currency pairs (e.g., EUR/USD)</li>
-                        <li><i class="fas fa-check"></i> High leverage (1:30 to 1:500 internationally)</li>
-                    </ul>
-                </div>
-                <div class="definition-card">
-                    <p class="eyebrow">Domestic Market</p>
-                    <h2>What is the Indian Market?</h2>
-                    <p>India's capital market refers to trading on regulated exchanges such as NSE and BSE for equities, index
-                        derivatives, commodity contracts, and exchange-traded currency derivatives limited to INR pairs for residents.</p>
-                    <ul>
-                        <li><i class="fas fa-check"></i> Trading hours tied to IST (9:15 AM – 3:30 PM)</li>
-                        <li><i class="fas fa-check"></i> Instruments include equity, futures, options, MCX commodities</li>
-                        <li><i class="fas fa-check"></i> Indian residents must comply with SEBI & RBI rules</li>
-                    </ul>
+        <section class="section page-section" id="market-coverage" aria-labelledby="market-coverage-title">
+            <div class="container">
+                <h2 class="section-heading" id="market-coverage-title">Two markets, different constraints</h2>
+                <div class="card-grid two">
+                    <article class="panel" id="india" data-reveal>
+                        <div class="market-pair">
+                            <h3>Indian markets</h3>
+                            <span class="tag">NSE · BSE</span>
+                        </div>
+                        <p>Exchange-traded equities, indices and derivatives each come with their own calendar and instrument specifications.</p>
+                        <dl class="market-facts">
+                            <div><dt>Examples</dt><dd>NIFTY 50, NIFTY Bank and SENSEX.</dd></div>
+                            <div><dt>Sessions</dt><dd>Encode exchange hours in IST and account for holidays and special sessions.</dd></div>
+                            <div><dt>Execution</dt><dd>Check tick sizes, lot sizes, expiry and whether the signal uses the index or its traded contract.</dd></div>
+                        </dl>
+                        <a class="text-link" href="index.html?market=india#market-terminal">Simulate Indian indices <span aria-hidden="true">↗</span></a>
+                    </article>
+                    <article class="panel" id="forex" data-reveal>
+                        <div class="market-pair">
+                            <h3>Global forex</h3>
+                            <span class="tag">FX majors</span>
+                        </div>
+                        <p>Currencies trade in pairs across regional sessions. Pricing and order rules can vary between feeds and venues.</p>
+                        <dl class="market-facts">
+                            <div><dt>Examples</dt><dd>EUR/USD, GBP/USD and USD/JPY.</dd></div>
+                            <div><dt>Sessions</dt><dd>Account for Asian, London and New York sessions, overlaps and daylight-saving shifts.</dd></div>
+                            <div><dt>Execution</dt><dd>Model pip values, spread changes, overnight financing and the broker’s contract specifications.</dd></div>
+                        </dl>
+                        <a class="text-link" href="index.html?market=forex#market-terminal">Simulate forex pairs <span aria-hidden="true">↗</span></a>
+                    </article>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Key Metrics -->
-    <section class="market-metrics">
-        <div class="container">
-            <h2 class="section-title">Critical Metrics at a Glance</h2>
-            <div class="metrics-grid">
-                <div class="metric-card">
-                    <h3>Market Size</h3>
-                    <p>Forex is the largest financial market globally, averaging <strong>$6.6 trillion</strong> in daily volume.
-                        Indian equity + derivatives daily turnover is approximately <strong>$90–120 billion</strong>.</p>
-                </div>
-                <div class="metric-card">
-                    <h3>Participation</h3>
-                    <p>Forex involves international banks, central banks, corporates, and speculators.
-                        Indian markets are predominantly domestic with FIIs/DIIs contributing to liquidity.</p>
-                </div>
-                <div class="metric-card">
-                    <h3>Volatility & Liquidity</h3>
-                    <p>Major forex pairs offer tighter spreads and deep liquidity. Indian markets can show higher intraday volatility
-                        due to market breadth and sectoral flows.</p>
+        <section class="section page-section" id="market-quotes" aria-labelledby="market-quotes-title">
+            <div class="container">
+                <h2 class="section-heading" id="market-quotes-title">Explore simulated instruments</h2>
+                <p class="section-copy">Choose an instrument to open its chart in the simulator. Prices and candles are generated on the site.</p>
+                <div class="card-grid two">
+                    <article class="panel" data-reveal>
+                        <h3>Indian indices</h3>
+                        <ul class="tag-list" aria-label="Indian instruments in the simulator">
+                            <li><a class="tag" href="index.html?market=india&amp;symbol=nifty#market-terminal">NIFTY 50</a></li>
+                            <li><a class="tag" href="index.html?market=india&amp;symbol=banknifty#market-terminal">NIFTY BANK</a></li>
+                            <li><a class="tag" href="index.html?market=india&amp;symbol=sensex#market-terminal">SENSEX</a></li>
+                            <li><a class="tag" href="index.html?market=india&amp;symbol=sensex50#market-terminal">SENSEX 50</a></li>
+                            <li><a class="tag" href="index.html?market=india&amp;symbol=bankex#market-terminal">BANKEX</a></li>
+                        </ul>
+                    </article>
+                    <article class="panel" data-reveal>
+                        <h3>Global forex pairs</h3>
+                        <ul class="tag-list" aria-label="Forex instruments in the simulator">
+                            <li><a class="tag" href="index.html?market=forex&amp;symbol=eurusd#market-terminal">EUR/USD</a></li>
+                            <li><a class="tag" href="index.html?market=forex&amp;symbol=gbpusd#market-terminal">GBP/USD</a></li>
+                            <li><a class="tag" href="index.html?market=forex&amp;symbol=usdjpy#market-terminal">USD/JPY</a></li>
+                        </ul>
+                    </article>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Comparison Table -->
-    <section class="comparison-section">
-        <div class="container">
-            <h2 class="section-title">Forex vs Indian Markets: Detailed Comparison</h2>
-            <div class="comparison-table">
-                <div class="table-row table-head">
-                    <div class="cell">Criteria</div>
-                    <div class="cell">Forex Market</div>
-                    <div class="cell">Indian Market</div>
+        <section class="section page-section" aria-labelledby="market-comparison-title">
+            <div class="container">
+                <h2 class="section-heading" id="market-comparison-title">What changes in the rulebook</h2>
+                <div class="panel table-wrap" role="region" aria-labelledby="market-comparison-title" tabindex="0" data-reveal>
+                    <table class="comparison-table" aria-labelledby="market-comparison-title">
+                        <thead>
+                            <tr><th scope="col">Decision</th><th scope="col">Indian markets</th><th scope="col">Global forex</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><th scope="row">When can signals run?</th><td>Exchange sessions and trading holidays.</td><td>Regional session windows and venue schedules.</td></tr>
+                            <tr><th scope="row">How is size measured?</th><td>Shares, lots or contracts.</td><td>Units or lots in the base currency.</td></tr>
+                            <tr><th scope="row">What affects a fill?</th><td>Tick size, order rules and liquidity in the traded instrument.</td><td>Bid–ask spread, price feed, lot increments and available liquidity.</td></tr>
+                            <tr><th scope="row">Which cost assumptions matter?</th><td>Brokerage, exchange charges, spread and slippage.</td><td>Spread, commissions, slippage and financing where applicable.</td></tr>
+                        </tbody>
+                    </table>
                 </div>
-                <div class="table-row">
-                    <div class="cell">Trading Venue</div>
-                    <div class="cell">Decentralized OTC + ECN networks</div>
-                    <div class="cell">Centralized exchanges (NSE, BSE, MCX)</div>
-                </div>
-                <div class="table-row">
-                    <div class="cell">Instruments</div>
-                    <div class="cell">Currency pairs, CFDs, spot, forwards, swaps</div>
-                    <div class="cell">Equities, index futures/options, commodities, INR currency derivatives</div>
-                </div>
-                <div class="table-row">
-                    <div class="cell">Regulation</div>
-                    <div class="cell">Jurisdiction-specific (CFTC, FCA, ASIC, etc.)</div>
-                    <div class="cell">SEBI + RBI + Exchange surveillance</div>
-                </div>
-                <div class="table-row">
-                    <div class="cell">Leverage</div>
-                    <div class="cell">Up to 1:500 (varies by broker/regulation)</div>
-                    <div class="cell">Intraday 5x for equities, 15–20x for derivatives (SEBI capped)</div>
-                </div>
-                <div class="table-row">
-                    <div class="cell">Taxation</div>
-                    <div class="cell">Depends on residency & instrument (capital gains or income)</div>
-                    <div class="cell">Equity STCG/LTCG slabs, F&O treated as business income</div>
-                </div>
-                <div class="table-row">
-                    <div class="cell">Accessibility</div>
-                    <div class="cell">Retail access via global brokers, but Indian residents must use RBI-compliant channels</div>
-                    <div class="cell">Residents trade via SEBI registered brokers with KYC + PAN</div>
+                <div class="detail-list">
+                    <details class="panel detail-item">
+                        <summary><span>Can I use any instrument or venue?</span></summary>
+                        <div class="detail-content">
+                            <p>Access depends on your location, broker, trading permissions and applicable rules. Confirm instrument eligibility and venue authorization before planning live execution.</p>
+                        </div>
+                    </details>
+                    <details class="panel detail-item">
+                        <summary><span>Can the same setup work across markets?</span></summary>
+                        <div class="detail-content">
+                            <p>You can reuse the idea, then test session boundaries, trading costs and available order types independently for each instrument and venue.</p>
+                        </div>
+                    </details>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Regulation Focus -->
-    <section class="regulation-section">
-        <div class="container">
-            <h2 class="section-title">Regulation & Compliance</h2>
-            <div class="regulation-grid">
-                <div class="regulation-card">
-                    <h3>Forex for Indian Residents</h3>
-                    <ul>
-                        <li>Only INR-based currency pairs (USDINR, EURINR, GBPINR, JPYINR) permitted on NSE/BSE/MCX.</li>
-                        <li>Overseas forex trading using non-INR pairs is restricted under FEMA unless via authorized dealers.</li>
-                        <li>RBI governs forex remittances under the Liberalised Remittance Scheme (LRS).</li>
-                    </ul>
-                </div>
-                <div class="regulation-card">
-                    <h3>Indian Capital Markets</h3>
-                    <ul>
-                        <li>SEBI regulates brokers, exchanges, and protects investor interests.</li>
-                        <li>Clear taxation rules: STT, stamp duty, and GST on brokerage.</li>
-                        <li>KYC, PAN, and risk disclosures required before activation of derivative segments.</li>
-                    </ul>
-                </div>
-            </div>
-            <p class="regulation-note">⚠️ Non-compliance with FEMA/SEBI guidelines can result in penalties. Always verify broker authorization.</p>
-        </div>
-    </section>
-
-    <!-- Insights -->
-    <section class="insights-section">
-        <div class="container">
-            <h2 class="section-title">When to Choose Each Market?</h2>
-            <div class="insights-grid">
-                <div class="insight-card">
-                    <p class="eyebrow">Forex Edge</p>
-                    <h3>Diversification & Macro Exposure</h3>
-                    <p>Forex suits traders seeking exposure to macro events, interest-rate differentials, and currency hedging.
-                        Automation can exploit carry trades, momentum, and mean-reversion in liquid pairs.</p>
-                </div>
-                <div class="insight-card">
-                    <p class="eyebrow">Indian Market Edge</p>
-                    <h3>Regulated Access & Local Alpha</h3>
-                    <p>Indian markets provide structured access to sector rotations, earnings cycles, and index volatility strategies
-                        with transparent clearing and tax clarity.</p>
-                </div>
-                <div class="insight-card">
-                    <p class="eyebrow">Hybrid Approach</p>
-                    <h3>Balanced Portfolio Automation</h3>
-                    <p>Advanced traders deploy multi-asset systems: forex for 24/5 opportunities and Indian indices for domestic growth,
-                        using risk parity and capital allocation frameworks.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- FAQ -->
-    <section class="faq-section">
-        <div class="container">
-            <h2 class="section-title">Frequently Asked Questions</h2>
-            <div class="faq-grid">
-                <div class="faq-card">
-                    <h3>Can I trade any forex pair from India?</h3>
-                    <p>Indian regulations permit residents to trade currency derivatives only in INR-based pairs on domestic exchanges.
-                        Trading exotic pairs through offshore brokers is currently restricted.</p>
-                </div>
-                <div class="faq-card">
-                    <h3>Which market is better for algorithmic trading?</h3>
-                    <p>Forex offers continuous liquidity and tight spreads—ideal for high-frequency strategies. Indian markets
-                        offer clear regulatory oversight, making them suitable for positional and intraday systems.</p>
-                </div>
-                <div class="faq-card">
-                    <h3>How does taxation differ?</h3>
-                    <p>Forex taxation depends on residency and broker jurisdiction. In India, equity gains are taxed as STCG/LTCG,
-                        while derivatives are treated as business income requiring audit beyond specific turnover thresholds.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- CTA -->
-    <section class="cta">
-        <div class="container">
-            <div class="cta-content">
-                <h2>Need Help Choosing the Right Market?</h2>
-                <p>Our team builds compliant, high-performance automation for both forex and Indian markets. We can guide you on
-                    regulations, broker connectivity, and risk management best practices.</p>
-                <a href="contact.html" class="btn btn-primary btn-large">Discuss Your Strategy</a>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-section">
-                    <h3>JMS<span class="accent">AlgoDEV</span></h3>
-                    <p>Empowering traders with cutting-edge automation technology.</p>
-                </div>
-                <div class="footer-section">
-                    <h4>Services</h4>
-                    <ul>
-                        <li><a href="services.html">Custom Indicators</a></li>
-                        <li><a href="services.html">Expert Advisors</a></li>
-                        <li><a href="services.html">Strategy Automation</a></li>
-                        <li><a href="services.html">Backtesting</a></li>
-                    </ul>
-                </div>
-                <div class="footer-section">
-                    <h4>Connect</h4>
-                    <div class="social-links">
-                        <a href="https://www.linkedin.com/in/mitran-thanasingh-0588b8179?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank" rel="noopener noreferrer" class="social-link"><i class="fab fa-linkedin"></i></a>
-                        <a href="https://t.me/MitranThanasingh" target="_blank" rel="noopener noreferrer" class="social-link"><i class="fab fa-telegram"></i></a>
+        <section class="section page-section" aria-labelledby="market-project-title">
+            <div class="container">
+                <div class="panel page-cta" data-reveal>
+                    <div>
+                        <h2 id="market-project-title">Tell us what you trade</h2>
+                        <p>Include the symbol, broker or platform, and the session where your rules should run.</p>
+                    </div>
+                    <div class="button-group">
+                        <a class="button button-primary" href="contact.html?market=india">Indian market project <span aria-hidden="true">↗</span></a>
+                        <a class="button button-secondary" href="contact.html?market=forex">Forex project <span aria-hidden="true">↗</span></a>
                     </div>
                 </div>
             </div>
-            <div class="footer-bottom">
-                <p class="disclaimer">
-                    Trading involves risk. Past performance is not indicative of future results. 
-                    Please trade responsibly and only invest what you can afford to lose.
-                </p>
-                <p>&copy; 2024 JMS AlgoDEV. All rights reserved.</p>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-main">
+                <div>
+                    <a class="brand" href="index.html" aria-label="JMS AlgoDEV home">
+                        <span class="brand-mark" aria-hidden="true"></span>
+                        <span class="brand-word">JMS<span>AlgoDEV</span></span>
+                    </a>
+                    <p>Trading software for Indian markets and global forex.</p>
+                </div>
+                <nav class="footer-links" aria-label="Explore JMS AlgoDEV">
+                    <strong>Explore</strong>
+                    <a href="services.html">Services</a>
+                    <a href="algo-trading-development.html">Algo trading development</a>
+                    <a href="expert-advisor-development.html">MT5 EA development</a>
+                    <a href="strategies.html">Strategies</a>
+                    <a href="markets.html">Markets</a>
+                    <a href="about.html">About</a>
+                </nav>
+                <nav class="footer-links" aria-label="Contact links">
+                    <strong>Connect</strong>
+                    <a href="contact.html">Contact</a>
+                    <a href="https://t.me/MitranThanasingh" target="_blank" rel="noopener noreferrer">Telegram <span aria-hidden="true">↗</span></a>
+                    <a href="https://www.linkedin.com/in/mitran-thanasingh-0588b8179/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+                </nav>
             </div>
+            <section class="footer-risk" aria-labelledby="india-risk-title">
+                <h2 id="india-risk-title">Trading risk for users in India</h2>
+                <div class="footer-risk-grid">
+                    <div>
+                        <h3>Equities, futures and options</h3>
+                        <p>Trading can result in substantial losses. Leverage can magnify those losses, and margin shortfalls can lead to forced position closures. Read the risk disclosures for each product before trading. <a href="https://www.sebi.gov.in/media-and-notifications/press-releases/sep-2024/updated-sebi-study-reveals-93-of-individual-traders-incurred-losses-in-equity-fando-between-fy22-and-fy24-aggregate-losses-exceed-1-8-lakh-crores-over-three-years_86906.html" target="_blank" rel="noopener noreferrer">SEBI study on equity F&amp;O losses</a>.</p>
+                    </div>
+                    <div>
+                        <h3>Forex for residents of India</h3>
+                        <p>FEMA limits forex transactions to permitted purposes and authorised persons. If you transact electronically, check that your venue is an RBI-authorised platform or a recognised Indian stock exchange operating under applicable RBI rules. <a href="https://www.rbi.org.in/scripts/FAQView.aspx?Id=146" target="_blank" rel="noopener noreferrer">RBI forex FAQ</a> · <a href="https://www.rbi.org.in/scripts/bs_viewcontent.aspx?Id=4235" target="_blank" rel="noopener noreferrer">RBI Alert List</a>.</p>
+                    </div>
+                </div>
+                <p class="footer-risk-note">Charts and examples are for information only. Automated strategies can be affected by price gaps, slippage, rejected orders and outages. Backtests and past results offer no guarantee of future performance.</p>
+            </section>
+            <div class="footer-bottom"><p>© 2026 JMS AlgoDEV</p></div>
         </div>
     </footer>
-
-    <script src="script.js"></script>
 </body>
 </html>
-
