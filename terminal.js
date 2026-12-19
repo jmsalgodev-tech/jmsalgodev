@@ -34,16 +34,16 @@
         '1D': { minutes: 1440, range: 3.2 }
     };
     const palette = {
-        background: '#0e1524',
-        grid: '#26334b',
-        labels: '#a4b2cc',
-        gain: '#85c5b6',
-        loss: '#df97aa',
-        gainVolume: 'rgba(133, 197, 182, .31)',
-        lossVolume: 'rgba(223, 151, 170, .31)',
-        guide: '#bdd0f6',
-        crosshair: '#778cb2',
-        timeBadge: '#263752',
+        background: '#0c1111',
+        grid: '#1b3029',
+        labels: '#98aaa3',
+        gain: '#42f5ac',
+        loss: '#ff677e',
+        gainVolume: 'rgba(66, 245, 172, .31)',
+        lossVolume: 'rgba(255, 103, 126, .31)',
+        guide: '#62e6b0',
+        crosshair: '#789e91',
+        timeBadge: '#204537',
         timeText: '#edf1f9'
     };
     const marketButtons = terminal.querySelectorAll('[data-market]');
@@ -274,7 +274,7 @@
         ink.setTransform(ratio, 0, 0, ratio, 0, 0);
         ink.fillStyle = palette.background;
         ink.fillRect(0, 0, width, height);
-        ink.font = '10px Consolas, monospace';
+        ink.font = '500 10px Plex, Consolas, monospace';
         ink.textBaseline = 'middle';
         ink.lineWidth = 1;
 
@@ -433,6 +433,83 @@
         playing = !playing;
         syncPlayback();
         status.textContent = playing ? 'Simulation playing.' : 'Simulation paused.';
+    });
+
+    function buildTicker() {
+        const ticker = document.querySelector('.ticker');
+        if (!ticker) return;
+        const track = ticker.querySelector('.ticker-track');
+        const instruments = [...markets.india.slice(0, 3), markets.forex[0], markets.forex[2]];
+        const quotes = instruments.map(item => {
+            const link = document.createElement('a');
+            const rand = seededRandom(item.id);
+            const direction = Math.sign(item.change);
+            const digits = { minimumFractionDigits: item.digits, maximumFractionDigits: item.digits };
+            const number = new Intl.NumberFormat('en-US', digits);
+            const reference = item.price / (1 + item.change / 100);
+            const points = Array.from({length: 37}, (_, i) =>
+                18 - direction * (i - 18) * .52 + Math.sin(i * .62) * 4 + (rand() - .5) * 10);
+            link.href = '?symbol=' + item.id + '#market-terminal';
+            link.dataset.openInstrument = item.id;
+            link.className = 'quote';
+            link.innerHTML = `<strong>${item.name}</strong><span><span></span><em></em></span>
+                <svg viewBox="0 0 90 36" aria-hidden="true">
+                    <defs><linearGradient id="${item.id}" x2="0" y2="1">
+                        <stop stop-color="currentColor" stop-opacity=".28"/>
+                        <stop offset="1" stop-color="currentColor" stop-opacity="0"/>
+                    </linearGradient></defs>
+                    <path fill="url(#${item.id})"/>
+                    <path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+                </svg>`;
+            const svg = link.querySelector('svg');
+            const [fill, line] = svg.querySelectorAll('path');
+            const label = link.querySelector('span span');
+            const percent = link.querySelector('em');
+            function render(value) {
+                const difference = (value / reference - 1) * 100;
+                const rising = difference >= 0;
+                percent.dataset.direction = svg.dataset.direction = rising ? 'up' : 'down';
+                label.textContent = number.format(value);
+                percent.textContent = (rising ? '+' : '') + difference.toFixed(2) + '%';
+                const d = 'M' + points.map((y, i) => i * 2.5 + ' ' + y.toFixed(1)).join('L');
+                line.setAttribute('d', d);
+                fill.setAttribute('d', d + 'V36H0Z');
+            }
+            render(item.price);
+            track.append(link);
+            return () => {
+                const value = item === instrument && visible ? bars.at(-1).close :
+                    item.price * (1 + (rand() - .5) * .0007);
+                points.shift();
+                const y = 18 - direction * 9 - (value / item.price - 1) * 11000;
+                points.push(Math.min(35, Math.max(1, y)));
+                render(value);
+            };
+        });
+        ticker.hidden = false;
+        let index = 0;
+        let scrollDirection = 1;
+        let browsing = false;
+        // Leave the strip under manual control after a swipe or keyboard navigation.
+        for (const event of ['pointerdown', 'focusin', 'wheel']) {
+            track.addEventListener(event, () => { browsing = true; }, { passive: true });
+        }
+        window.setInterval(() => {
+            if (document.hidden || document.documentElement.classList.contains('paused') ||
+                ticker.getBoundingClientRect().bottom < 0 || ticker.getBoundingClientRect().top > innerHeight) return;
+            quotes[index++ % quotes.length]();
+            if (browsing || index % 9 || track.scrollWidth <= track.clientWidth) return;
+            if (track.scrollLeft + track.clientWidth >= track.scrollWidth - 1) scrollDirection = -1;
+            if (track.scrollLeft <= 0) scrollDirection = 1;
+            const distance = track.children[1].offsetLeft - track.children[0].offsetLeft;
+            track.scrollBy({ left: scrollDirection * distance, behavior: 'smooth' });
+        }, 480);
+    }
+
+    buildTicker();
+    document.querySelector('[data-motion]')?.addEventListener('click', () => {
+        playing = !document.documentElement.classList.contains('paused');
+        syncPlayback();
     });
 
     document.querySelectorAll('[data-open-market], [data-open-instrument]').forEach(link => {

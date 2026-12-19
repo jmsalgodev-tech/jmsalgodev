@@ -108,9 +108,19 @@
                 if (status) status.textContent = visible === 1 ? "1 result" : `${visible} results`;
             }
 
+            function openLinkedSetup() {
+                const target = items.find(item => item.id && '#' + item.id === location.hash);
+                if (!target) return;
+                if (target.hidden) filter('all');
+                target.open = true;
+                target.scrollIntoView({ block: 'start', behavior: 'instant' });
+            }
+
             controls.hidden = false;
             filter(buttons.find((button) => button.getAttribute("aria-pressed") === "true")?.dataset.filter || "all");
 
+            window.addEventListener("hashchange", openLinkedSetup);
+            openLinkedSetup();
             buttons.forEach((button) => {
                 button.addEventListener("click", () => filter(button.dataset.filter));
             });
@@ -260,6 +270,13 @@
 
         form.hidden = false;
         if (webmailOptions) webmailOptions.hidden = false;
+    }
+
+    // Keep the canonical home path on the web and support local file previews.
+    if (location.protocol === "file:") {
+        document.querySelectorAll('a[href^="/"]').forEach(link => {
+            link.href = "index.html" + link.getAttribute("href").slice(1);
+        });
     }
 
     setupNavigation();

@@ -1,0 +1,23 @@
+# JMS AlgoDEV
+
+> JMS AlgoDEV is a trading software studio founded by Mitran Thanasingh. It develops custom indicators, MetaTrader 5 Expert Advisors, automated strategies and backtests for Indian markets and forex.
+
+The site's market terminal generates simulated prices for demonstration. Strategy examples illustrate software requirements and testing. They do not represent actual trading performance.
+
+## Studio and development services
+
+- [JMS AlgoDEV](https://jmsalgodev.com/): Studio overview, services, workflow and market simulator.
+- [Trading software services](https://jmsalgodev.com/services.html): Choosing between an indicator, an Expert Advisor, automation and a backtest.
+- [Custom algo trading development](https://jmsalgodev.com/algo-trading-development.html): Signals, execution rules and five acceptance tests for an opening-range alert.
+- [MT5 Expert Advisor development](https://jmsalgodev.com/expert-advisor-development.html): MQL5 development, position management, order handling and validation in MetaTrader 5.
+
+## Trading software examples
+
+- [Strategy examples](https://jmsalgodev.com/strategies.html): Five setups with rule definitions and test cases.
+- [Indian markets and forex](https://jmsalgodev.com/markets.html): How sessions, instruments and costs affect automation.
+
+## People and contact
+
+- [Founder and development approach](https://jmsalgodev.com/about.html): Mitran Thanasingh, founder and lead developer.
+- [Project inquiries](https://jmsalgodev.com/contact.html): Contact options and project brief.
+- [JMS AlgoDEV logo](https://jmsalgodev.com/brand.png): Official square brand mark.

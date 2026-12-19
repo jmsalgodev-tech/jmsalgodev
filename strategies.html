@@ -3,29 +3,140 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Explore algorithmic trading strategy examples for Indian markets and forex. Review entry rules, trend and mean-reversion setups, and how to backtest them.">
-    <meta name="theme-color" content="#0b101b">
-    <title>Algorithmic Trading Strategies &amp; Backtesting | JMS AlgoDEV</title>
+    <title>5 Algorithmic Trading Strategy Examples | JMS AlgoDEV</title>
+    <meta name="description" content="Compare five trading setups, from golden crosses to range breakouts. See which rules to define and what to check in a backtest.">
+    <meta name="theme-color" content="#060909">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
     <link rel="canonical" href="https://jmsalgodev.com/strategies.html">
+    <link rel="icon" href="favicon.png" type="image/png" sizes="96x96">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180">
+    <link rel="stylesheet" href="styles.css">
+
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="JMS AlgoDEV">
-    <meta property="og:title" content="Algorithmic Trading Strategies &amp; Backtesting | JMS AlgoDEV">
-    <meta property="og:description" content="Explore algorithmic trading strategy examples for Indian markets and forex. Review entry rules, trend and mean-reversion setups, and how to backtest them.">
+    <meta property="og:title" content="5 Algorithmic Trading Strategy Examples | JMS AlgoDEV">
+    <meta property="og:description" content="Compare five trading setups, from golden crosses to range breakouts. See which rules to define and what to check in a backtest.">
     <meta property="og:url" content="https://jmsalgodev.com/strategies.html">
-    <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="Algorithmic Trading Strategies &amp; Backtesting | JMS AlgoDEV">
-    <meta name="twitter:description" content="Explore algorithmic trading strategy examples for Indian markets and forex. Review entry rules, trend and mean-reversion setups, and how to backtest them.">
-    <link rel="icon" href="/favicon.png" type="image/png" sizes="256x256">
-    <link rel="stylesheet" href="styles.css">
+    <meta property="og:image" content="https://jmsalgodev.com/share-strategies.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="JMS AlgoDEV — Algo trading strategies, with a green wireframe bull">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="5 Algorithmic Trading Strategy Examples | JMS AlgoDEV">
+    <meta name="twitter:description" content="Compare five trading setups, from golden crosses to range breakouts. See which rules to define and what to check in a backtest.">
+    <meta name="twitter:image" content="https://jmsalgodev.com/share-strategies.jpg">
+    <meta name="twitter:image:alt" content="JMS AlgoDEV — Algo trading strategies, with a green wireframe bull">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "CollectionPage",
+          "@id": "https://jmsalgodev.com/strategies.html#webpage",
+          "url": "https://jmsalgodev.com/strategies.html",
+          "name": "5 Algorithmic Trading Strategy Examples | JMS AlgoDEV",
+          "description": "Compare five trading setups, from golden crosses to range breakouts. See which rules to define and what to check in a backtest.",
+          "isPartOf": {
+            "@id": "https://jmsalgodev.com/#website"
+          },
+          "inLanguage": "en",
+          "publisher": {
+            "@id": "https://jmsalgodev.com/#organization"
+          },
+          "mainEntity": {
+            "@type": "ItemList",
+            "@id": "https://jmsalgodev.com/strategies.html#strategy-list",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Golden cross",
+                "url": "https://jmsalgodev.com/strategies.html#golden-cross"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "RSI divergence",
+                "url": "https://jmsalgodev.com/strategies.html#rsi-divergence"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Range breakout",
+                "url": "https://jmsalgodev.com/strategies.html#range-breakout"
+              },
+              {
+                "@type": "ListItem",
+                "position": 4,
+                "name": "Short-timeframe scalping",
+                "url": "https://jmsalgodev.com/strategies.html#short-timeframe-scalping"
+              },
+              {
+                "@type": "ListItem",
+                "position": 5,
+                "name": "Grid trading",
+                "url": "https://jmsalgodev.com/strategies.html#grid-trading"
+              }
+            ]
+          },
+          "breadcrumb": {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://jmsalgodev.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Strategies",
+                "item": "https://jmsalgodev.com/strategies.html"
+              }
+            ]
+          }
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://jmsalgodev.com/#website",
+          "name": "JMS AlgoDEV",
+          "url": "https://jmsalgodev.com/",
+          "inLanguage": "en",
+          "publisher": {
+            "@id": "https://jmsalgodev.com/#organization"
+          }
+        },
+        {
+          "@type": "Organization",
+          "@id": "https://jmsalgodev.com/#organization",
+          "name": "JMS AlgoDEV",
+          "url": "https://jmsalgodev.com/",
+          "logo": {
+            "@type": "ImageObject",
+            "@id": "https://jmsalgodev.com/#logo",
+            "url": "https://jmsalgodev.com/brand.png",
+            "contentUrl": "https://jmsalgodev.com/brand.png",
+            "width": 256,
+            "height": 256,
+            "caption": "JMS AlgoDEV logo"
+          }
+        }
+      ]
+    }
+    </script>
     <script src="script.js" defer></script>
+    <script src="scene.js" defer></script>
 </head>
-<body>
+<body class="strategies-page">
     <a class="skip-link" href="#main-content">Skip to content</a>
     <header class="site-header">
         <div class="container nav-container">
             <a class="brand" href="/" aria-label="JMS AlgoDEV home">
-                <span class="brand-mark" aria-hidden="true"></span>
-                <span class="brand-word">JMS<span>AlgoDEV</span></span>
+                <img class="brand-mark" src="brand.png" alt="JMS AlgoDEV logo" width="256" height="256">
+                <span class="brand-word">JMS <span>AlgoDEV</span></span>
             </a>
             <button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Menu">
                 <span class="nav-toggle-lines" aria-hidden="true"></span>
@@ -36,7 +147,7 @@
                 <a class="nav-link" href="strategies.html" aria-current="page">Strategies</a>
                 <a class="nav-link" href="markets.html">Markets</a>
                 <a class="nav-link" href="about.html">About</a>
-                <a class="button button-primary nav-cta" href="contact.html">Start a project <span aria-hidden="true">↗</span></a>
+                <a class="button button-primary nav-cta" href="contact.html">Let’s talk <span aria-hidden="true">↗</span></a>
             </nav>
         </div>
     </header>
@@ -46,7 +157,7 @@
             <div class="container">
                 <p class="eyebrow">Strategy library</p>
                 <h1>Algorithmic trading <span class="accent">strategies.</span></h1>
-                <p class="section-copy">Explore the signal, the confirmation and the conditions that keep each setup sidelined. Adapt the examples to the instrument and session you intend to test.</p>
+                <p class="section-copy">Compare five examples, from a golden cross to a range breakout. Each setup explains the signal, the decisions to define in code and the edge cases to test.</p>
                 <div class="button-group">
                     <a class="button button-primary" href="#strategy-library">Browse strategies <span aria-hidden="true">↓</span></a>
                     <a class="button button-secondary" href="/#market-terminal">Explore the market simulator <span aria-hidden="true">↗</span></a>
@@ -82,7 +193,7 @@
                 </div>
                 <p class="sr-only" role="status" data-filter-status></p>
                 <div class="detail-list">
-                    <details class="panel detail-item" data-filter-item="trend" open>
+                    <details id="golden-cross" class="panel detail-item" data-filter-item="trend" open>
                         <summary><span>Golden cross</span> <span class="tag">Trend</span></summary>
                         <div class="detail-content">
                             <p>Check for a crossover between a faster and slower moving average, such as a 50-period average crossing a 200-period average.</p>
@@ -92,7 +203,7 @@
                             </dl>
                         </div>
                     </details>
-                    <details class="panel detail-item" data-filter-item="reversion">
+                    <details id="rsi-divergence" class="panel detail-item" data-filter-item="reversion">
                         <summary><span>RSI divergence</span> <span class="tag">Mean reversion</span></summary>
                         <div class="detail-content">
                             <p>Compare price swings with swings in the Relative Strength Index. A lower RSI high against a higher price high can flag weakening momentum.</p>
@@ -102,17 +213,17 @@
                             </dl>
                         </div>
                     </details>
-                    <details class="panel detail-item" data-filter-item="trend intraday">
+                    <details id="range-breakout" class="panel detail-item" data-filter-item="trend intraday">
                         <summary><span>Range breakout</span> <span class="tag">Trend · Intraday</span></summary>
                         <div class="detail-content">
-                            <p>Watch for a close beyond a defined opening range or prior support and resistance level.</p>
+                            <p>Watch for a close beyond a defined opening range or prior support and resistance level. See <a href="algo-trading-development.html#opening-range-example">five test cases for an opening-range alert</a>.</p>
                             <dl class="market-facts">
                                 <div><dt>Define</dt><dd>Range boundaries, a bar-close confirmation, the next tradable price and a rule for false breakouts.</dd></div>
                                 <div><dt>Stress-test</dt><dd>Gaps and spread widening around an open or data release. Use volume confirmation only where the feed supports it.</dd></div>
                             </dl>
                         </div>
                     </details>
-                    <details class="panel detail-item" data-filter-item="intraday">
+                    <details id="short-timeframe-scalping" class="panel detail-item" data-filter-item="intraday">
                         <summary><span>Short-timeframe scalping</span> <span class="tag">Intraday</span></summary>
                         <div class="detail-content">
                             <p>Look for short-lived price moves using tightly specified entries, exits and time limits.</p>
@@ -122,7 +233,7 @@
                             </dl>
                         </div>
                     </details>
-                    <details class="panel detail-item" data-filter-item="reversion">
+                    <details id="grid-trading" class="panel detail-item" data-filter-item="reversion">
                         <summary><span>Grid trading</span> <span class="tag">Mean reversion</span></summary>
                         <div class="detail-content">
                             <p>Model orders arranged at preset price levels and record the exposure as successive levels fill.</p>
@@ -174,8 +285,8 @@
             <div class="footer-main">
                 <div>
                     <a class="brand" href="/" aria-label="JMS AlgoDEV home">
-                        <span class="brand-mark" aria-hidden="true"></span>
-                        <span class="brand-word">JMS<span>AlgoDEV</span></span>
+                        <img class="brand-mark" src="brand.png" alt="JMS AlgoDEV logo" width="256" height="256">
+                        <span class="brand-word">JMS <span>AlgoDEV</span></span>
                     </a>
                     <p>Trading software for Indian markets and global forex.</p>
                 </div>
